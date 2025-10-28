@@ -25,11 +25,9 @@ public class Transfer {
     {
         return currentState;
     }
-    Servo push;
     Servo block;
     public Transfer(HardwareMap hardwareMap)
     {
-        push = hardwareMap.servo.get("push");
         block=hardwareMap.servo.get("block");
     }
     //Push positions. Block supplementary
@@ -38,18 +36,15 @@ public class Transfer {
     public void run(Telemetry telemetry){
         switch (currentState){
             case RESTING:
-                push.setPosition(restingPos);
                 block.setPosition(1-restingPos);
                 break;
             case SHOOTING:
-                push.setPosition(shootingPos);
                 block.setPosition(1-shootingPos);
                 if (System.currentTimeMillis() - timeSnapshot > waitTime){
                     currentState = States.RESTING;
                 }
                 break;
         }
-        telemetry.addData("pushPos",push.getPosition());
         telemetry.addData("blockPos",block.getPosition());
         telemetry.addData("Transfer State:", currentState);
     }
